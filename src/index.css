@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-void: #060A14;
+    --bg-deep: #0B1224;
+    --bg-surface: #111D35;
+    --accent-amber: #FFB830;
+    --accent-amber-dim: #C48A20;
+    --text-primary: #E8E4DC;
+    --text-body: #9BA3B5;
+    --text-muted: #4A5570;
+    --border-subtle: #1A2747;
+    --glow-amber: rgba(255, 184, 48, 0.15);
+
+    --background: 222 50% 5%;
+    --foreground: 40 20% 90%;
+    --card: 222 45% 8%;
+    --card-foreground: 40 20% 90%;
+    --popover: 222 45% 8%;
+    --popover-foreground: 40 20% 90%;
+    --primary: 40 100% 59%;
+    --primary-foreground: 222 50% 5%;
+    --secondary: 222 40% 12%;
+    --secondary-foreground: 40 20% 90%;
+    --muted: 222 40% 12%;
+    --muted-foreground: 220 15% 42%;
+    --accent: 40 100% 59%;
+    --accent-foreground: 222 50% 5%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 40% 18%;
+    --input: 220 40% 18%;
+    --ring: 40 100% 59%;
+    --radius: 0.25rem;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    cursor: crosshair;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-amber);
+    color: var(--bg-void);
+  }
+}
+
+@layer components {
+  .font-pixel {
+    font-family: 'Press Start 2P', monospace;
+    text-transform: uppercase;
+  }
+
+  .section-label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--accent-amber);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  .glitch-text {
+    position: relative;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .glitch-text::before {
+    color: #ff3366;
+    clip-path: inset(20% 0 60% 0);
+    animation: glitch-shift 3s infinite linear alternate-reverse;
+  }
+
+  .glitch-text::after {
+    color: #00ccff;
+    clip-path: inset(50% 0 30% 0);
+    animation: glitch-shift 2s infinite linear alternate;
+  }
+
+  .glitch-text.glitch-active::before,
+  .glitch-text.glitch-active::after {
+    animation-duration: 0.3s;
+  }
+}
+
+@keyframes glitch-shift {
+  0% { clip-path: inset(10% 0 70% 0); transform: translateX(-2px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translateX(2px); }
+  40% { clip-path: inset(30% 0 40% 0); transform: translateX(-1px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translateX(1px); }
+  80% { clip-path: inset(15% 0 50% 0); transform: translateX(-2px); }
+  100% { clip-path: inset(45% 0 20% 0); transform: translateX(2px); }
+}
+
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(32px); opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 184, 48, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(255, 184, 48, 0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text::before,
+  .glitch-text::after {
+    animation: none !important;
+    display: none;
+  }
+}
